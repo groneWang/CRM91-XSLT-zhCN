@@ -1,8 +1,9 @@
 {
   "name": "xslt-dynamics-patch",
   "version": "1.0.0",
+  "author": "grone",
   "private": true,
-  "description": "Solution Dynamics CRM 8.2-9.2 qui injecte un polyfill XSLT (fork de mfreed7/xslt_polyfill) via une règle Enable du ribbon applicatif.",
+  "description": "Dynamics CRM 9.1 本地部署 XSLT 兼容补丁（简体中文版）",
   "type": "module",
   "engines": {
     "node": ">=18"

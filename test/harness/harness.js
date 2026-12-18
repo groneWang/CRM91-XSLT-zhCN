@@ -812,10 +812,9 @@
 
       // Advanced Find in a tab of its own (no opener), as read on the org: the
       // ribbon library is evaluated in the advfind frame, but its Enable rule
-      // never runs (known limit since 1.0.0.1: the patch comes from the opener's
-      // injection). enable() called from that frame must bootstrap through a
-      // copy in the root realm, then recover the frame once.
-      var af8 = rawOpen.call(window, '/main.aspx?pagetype=advancedfind&shape=real&case=direct', 'bnzAF8', POPUP);
+      // never runs. The library alone must bootstrap through a copy in the
+      // root realm, then recover the frame once.
+      var af8 = rawOpen.call(window, '/main.aspx?appid=test&pagetype=AdvancedFind&shape=real&case=direct', 'bnzAF8', POPUP);
       if (af8) {
         try { af8.opener = null; } catch (e) { /* the adoption below would differ */ }
         var frame8 = await waitFor(function () {
@@ -829,15 +828,15 @@
           var library = new XMLHttpRequest();
           library.open('GET', '/WebResources/bnz_/xsltpatch/loader.js', false);
           library.send(null);
-          frame8.eval(library.responseText);
-          report('ribbon library evaluated without enable(): no bootstrap (known limit, opener injection covers it)', 'info',
-            'root state=' + !!af8.__bnzXsltPatchState + ' stub=' + typeof frame8.XSLTProcessor);
           var firstDoc8 = frame8.document;
-          frame8.bnz.XsltPatch.Ribbon.enable();
+          frame8.eval(library.responseText);
           var rootState8 = af8.__bnzXsltPatchState;
+          report('direct Advanced Find starts without a ribbon EnableRule call',
+            !af8.opener && rootState8 && rootState8.active && typeof frame8.XSLTProcessor === 'function' ? 'pass' : 'fail',
+            'root state=' + !!rootState8 + ' stub=' + typeof frame8.XSLTProcessor);
           var frameCopy = frame8.bnz.XsltPatch.diagnostics().copyId;
           var rootCopy = af8.bnz && af8.bnz.XsltPatch && af8.bnz.XsltPatch.isLoader ? af8.bnz.XsltPatch.diagnostics().copyId : null;
-          report('enable() in a frame realm delegates to a copy in the root realm',
+          report('direct bootstrap in a frame delegates to a copy in the root realm',
             rootState8 && rootState8.active && rootCopy && rootState8.ownerId === rootCopy && frameCopy !== rootCopy ? 'pass' : 'fail',
             'owner=' + (rootState8 && rootState8.ownerId) + ' root=' + rootCopy + ' frame=' + frameCopy);
           var reloaded8 = await waitFor(function () {

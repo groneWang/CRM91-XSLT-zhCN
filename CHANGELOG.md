@@ -5,6 +5,21 @@ Toutes les versions de la solution Dynamics `XSLT_Patch`. Le numéro est celui d
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 1.0.1.4 — grone, édition zh-CN (2026-12-18)
+
+- Attribution de l’adaptation zh-CN à grone dans les ressources et le nom affiché
+  de l’éditeur, sans changer les identifiants de la solution ni les licences.
+- Ajout du script de vérification du paquet géré pour CRM 9.1 sur site.
+
+## 1.0.1.3 — adaptation locale zh-CN pour CRM 9.1 sur site (2026-12-18)
+
+- Version locale basée sur `ea54d877` (1.0.1.2), langue de base 2052, libellés
+  du ruban en chinois simplifié et en anglais, diagnostic en chinois.
+- Démarrage au chargement de la bibliothèque dans un onglet Recherche avancée
+  ouvert sans fenêtre parente, même si la règle Enable n'est pas évaluée.
+  Nécessite toujours que Dynamics charge la bibliothèque. Cas testé sans appel
+  explicite de la règle dans le banc.
+
 ## [Non publié]
 
 ### Ajouté

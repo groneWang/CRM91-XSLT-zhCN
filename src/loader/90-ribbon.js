@@ -300,32 +300,31 @@
   };
 
   X.formatKb = function (bytes) {
-    return Math.round(bytes / 1024) + ' Ko';
+    return Math.round(bytes / 1024) + ' KB';
   };
 
-  // "1434 Ko, gzip, 510 Ko transférés" (French, like the dialog). The
-  // compressed size is shown only when the browser exposes it (see
+  // The compressed size is shown only when the browser exposes it (see
   // X.recordTransfer): `npm run size` gives it offline for each encoding.
   X.describeTransfer = function (transfer) {
     if (!transfer) {
-      return 'non mesuré dans cet onglet';
+      return '当前标签页无测量数据';
     }
     var parts = [];
     var decoded = transfer.decodedBodySize;
-    parts.push(decoded ? X.formatKb(decoded) : transfer.textChars + ' caractères');
-    parts.push(transfer.contentEncoding ? transfer.contentEncoding : 'non compressé');
+    parts.push(decoded ? X.formatKb(decoded) : transfer.textChars + ' 个字符');
+    parts.push(transfer.contentEncoding || '未压缩');
     if (transfer.transferSize === 0 && decoded) {
-      parts.push('cache');
+      parts.push('来自缓存');
     } else if (transfer.encodedBodySize && decoded && transfer.encodedBodySize < decoded) {
-      parts.push(X.formatKb(transfer.encodedBodySize) + ' transférés');
+      parts.push('已传输 ' + X.formatKb(transfer.encodedBodySize));
     } else if (transfer.contentEncoding && transfer.contentLength) {
-      parts.push(X.formatKb(transfer.contentLength) + ' transférés');
+      parts.push('已传输 ' + X.formatKb(transfer.contentLength));
     } else if (transfer.contentEncoding) {
-      parts.push('taille compressée masquée par le navigateur');
+      parts.push('浏览器未提供压缩后大小');
     }
     parts.push(transfer.elapsedMs + ' ms');
     if (transfer.count > 1) {
-      parts.push(transfer.count + ' téléchargements');
+      parts.push('下载 ' + transfer.count + ' 次');
     }
     return parts.join(', ');
   };
@@ -334,7 +333,7 @@
     var win = loaderWindow;
     try {
       if (win.Xrm && win.Xrm.Navigation && win.Xrm.Navigation.openAlertDialog) {
-        win.Xrm.Navigation.openAlertDialog({ title: 'XSLT Patch', text: text });
+        win.Xrm.Navigation.openAlertDialog({ title: 'XSLT 兼容补丁', text: text });
         return;
       }
       if (win.Xrm && win.Xrm.Utility && win.Xrm.Utility.alertDialog) {
@@ -370,26 +369,26 @@
         var diagnostics = X.diagnostics();
         X.debug('diagnostics', diagnostics);
         var lines = [
-          'Version : ' + diagnostics.version + ' (polyfill ' + diagnostics.polyfillVersion + ')',
-          'Mode : ' + diagnostics.config.mode + (diagnostics.active ? '' : ' (inactif : XSLT natif OK)'),
-          'Polyfill téléchargé : ' + (diagnostics.polyfillDownloaded ? 'oui' : 'non') +
+          '版本：' + diagnostics.version + '（兼容库 ' + diagnostics.polyfillVersion + '）',
+          '模式：' + diagnostics.config.mode + (diagnostics.active ? '（运行中）' : '（未启用）'),
+          '已下载兼容库：' + (diagnostics.polyfillDownloaded ? '是' : '否') +
             (diagnostics.polyfillDownloaded ? ' (' + X.describeTransfer(diagnostics.polyfillTransfer) + ')' : ''),
-          'Popups suivies : ' + diagnostics.trackedPopups,
-          'Fenêtres :'
+          '已跟踪的弹窗：' + diagnostics.trackedPopups,
+          '窗口：'
         ];
         for (var i = 0; i < diagnostics.windows.length; i++) {
           var entry = diagnostics.windows[i];
-          lines.push(' - [' + entry.action + (entry.polyfilled ? ', polyfill' : '') +
-            (entry.nativeUsable ? ', ok' : ', KO') +
-            (entry.xsltCalls ? ', ' + entry.xsltCalls + ' appels' : '') +
-            (entry.xsltErrors ? ', ' + entry.xsltErrors + ' erreurs' : '') +
-            (entry.cssFallbacks ? ', ' + entry.cssFallbacks + ' CSS de repli' : '') + '] ' + entry.url);
+          lines.push(' - [' + entry.action + (entry.polyfilled ? '，已加载兼容库' : '') +
+            (entry.nativeUsable ? '，可用' : '，不可用') +
+            (entry.xsltCalls ? '，调用 ' + entry.xsltCalls + ' 次' : '') +
+            (entry.xsltErrors ? '，错误 ' + entry.xsltErrors + ' 次' : '') +
+            (entry.cssFallbacks ? '，备用样式 ' + entry.cssFallbacks + ' 次' : '') + '] ' + entry.url);
         }
         if (diagnostics.xsltErrors.length) {
           var lastError = diagnostics.xsltErrors[diagnostics.xsltErrors.length - 1];
-          lines.push('Dernière erreur XSLT : ' + lastError.method + ' - ' + lastError.error + ' (' + lastError.stylesheet + ')');
+          lines.push('最近的 XSLT 错误：' + lastError.method + ' - ' + lastError.error + ' (' + lastError.stylesheet + ')');
         }
-        lines.push('Rapport complet : copy(bnz.XsltPatch.report()) dans la console (F12).');
+        lines.push('在 F12 控制台执行 copy(bnz.XsltPatch.report()) 可复制完整报告。');
         X.showDialog(lines.join('\n'));
       } catch (e) {
         X.warn('diagnostics-failed', e);

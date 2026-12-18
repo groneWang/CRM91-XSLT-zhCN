@@ -72,13 +72,13 @@
     <LocLabels>
       <LocLabel Id="bnz.XsltPatch.Button.Label">
         <Titles>
-          <Title description="XSLT Patch" languagecode="1036" />
+          <Title description="XSLT 兼容补丁" languagecode="2052" />
           <Title description="XSLT Patch" languagecode="1033" />
         </Titles>
       </LocLabel>
       <LocLabel Id="bnz.XsltPatch.Button.ToolTip">
         <Titles>
-          <Title description="Diagnostic du correctif XSLT (polyfill)." languagecode="1036" />
+          <Title description="查看 XSLT 兼容补丁的运行状态和错误信息。" languagecode="2052" />
           <Title description="XSLT patch (polyfill) diagnostics." languagecode="1033" />
         </Titles>
       </LocLabel>

@@ -1,4 +1,13 @@
-# XSLT Patch pour Dynamics CRM 8.2 → 9.2
+# Dynamics CRM 9.1 XSLT 兼容补丁 · 简体中文版
+
+中文版作者：**grone**。面向 Dynamics CRM 9.1 本地部署、基础语言为简体中文（2052）的组织。
+本版增加高级查找直链初始化和中文诊断，在浏览器不提供原生 XSLT 时按需加载兼容库。
+
+**[中文安装、验证、回退和构建说明](README.zh-CN.md)** · [上游项目](https://github.com/benizz0/XSLT-Patch-Dynamics-365) · [许可证](LICENSE)
+
+下方为上游文档，版本、下载链接及法语配置仅供参考。请使用中文说明中的构建步骤生成中文版。
+
+## Documentation originale : XSLT Patch pour Dynamics CRM 8.2 → 9.2
 
 Chrome retire le support natif de XSLT (`XSLTProcessor`, `<?xml-stylesheet?>`).
 Dynamics CRM 8.2 à 9.2 (on-premise et online, client web legacy comme UCI) contient

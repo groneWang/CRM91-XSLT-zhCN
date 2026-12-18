@@ -1,5 +1,6 @@
 /*!
  * bnz XSLT Patch - xslt-polyfill bundle {{BNZ_VERSION}} (polyfill {{POLYFILL_VERSION}})
+ * CRM 9.1 zh-CN adaptation by grone.
  * Contains xslt_polyfill, Copyright (c) 2025 Mason Freed, BSD-3-Clause.
  * Contains libxml2 and libxslt (MIT), compiled to WebAssembly.
  * See vendor/xslt_polyfill/LICENSE and vendor/xslt_polyfill/DYNAMICS_PATCHES.md.

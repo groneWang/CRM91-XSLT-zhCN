@@ -1,5 +1,6 @@
 /*!
  * bnz XSLT Patch - loader {{BNZ_VERSION}}
+ * CRM 9.1 zh-CN adaptation by grone.
  * Ribbon entry point: bnz.XsltPatch.Ribbon.enable (EnableRule / CustomRule).
  * ES5 on purpose: the file is also parsed by IE11 on CRM 8.2, where it must no-op.
  */
